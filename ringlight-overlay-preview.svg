@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+
+    <!-- D65 (6500K): RGB(255, 254, 250) — effectively pure white -->
+    <!-- Matching the Metal shader's 5-pass layered glow with exp(-dist*2) falloff -->
+
+    <!-- Pass 1: Wide ambient halo -->
+    <filter id="f-halo" x="-10%" y="-16%" width="120%" height="132%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="36"/>
+    </filter>
+
+    <!-- Pass 2: Outer glow -->
+    <filter id="f-outer" x="-7%" y="-11%" width="114%" height="122%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+
+    <!-- Pass 3: Mid glow -->
+    <filter id="f-mid" x="-4%" y="-7%" width="108%" height="114%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <!-- Pass 4: Main bright edge -->
+    <filter id="f-main" x="-3%" y="-4%" width="106%" height="108%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>
+
+    <!-- Pass 5: Sharp core with tight halo -->
+    <filter id="f-core" x="-2%" y="-3%" width="104%" height="106%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" fill="#09090d"/>
+
+  <!-- ── Ring light glow passes ──
+       Screen size:    1440 × 900
+       Corner radius:  50px (from OverlayWindowController.swift: cornerRadius: 50)
+       Base thickness: ringThickness(0.05) × 0.5 × min(1440,900) = 22.5px
+  -->
+
+  <!-- Pass 1: Ambient halo — widest, barely visible -->
+  <rect x="0" y="0" width="1440" height="900" rx="50"
+        fill="none"
+        stroke="rgba(255,254,250,1)"
+        stroke-width="100"
+        opacity="0.06"
+        filter="url(#f-halo)"/>
+
+  <!-- Pass 2: Outer glow -->
+  <rect x="0" y="0" width="1440" height="900" rx="50"
+        fill="none"
+        stroke="rgba(255,254,250,1)"
+        stroke-width="60"
+        opacity="0.14"
+        filter="url(#f-outer)"/>
+
+  <!-- Pass 3: Mid glow -->
+  <rect x="0" y="0" width="1440" height="900" rx="50"
+        fill="none"
+        stroke="rgba(255,254,250,1)"
+        stroke-width="38"
+        opacity="0.36"
+        filter="url(#f-mid)"/>
+
+  <!-- Pass 4: Main bright edge -->
+  <rect x="0" y="0" width="1440" height="900" rx="50"
+        fill="none"
+        stroke="rgba(255,254,250,1)"
+        stroke-width="20"
+        opacity="0.72"
+        filter="url(#f-main)"/>
+
+  <!-- Pass 5: Inner bright core -->
+  <rect x="0" y="0" width="1440" height="900" rx="50"
+        fill="none"
+        stroke="rgba(255,254,250,1)"
+        stroke-width="8"
+        opacity="0.95"
+        filter="url(#f-core)"/>
+
+</svg>

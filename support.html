@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support – RingLight</title>
+  <style>
+    :root {
+      --bg:        #09090d;
+      --surface:   #111118;
+      --border:    rgba(255,255,255,0.07);
+      --text:      #e8e8f0;
+      --muted:     #888899;
+      --accent:    #ff9e3d;
+      --accent2:   #a8caff;
+      --radius:    14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px;
+      height: 60px;
+      background: rgba(9,9,13,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text);
+      font-weight: 600; font-size: 15px;
+    }
+    .nav-logo svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 14px; transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+    .page-header {
+      text-align: center;
+      padding: 72px 24px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-header h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, var(--accent), #fff 50%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-header .sub {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 460px;
+      margin-left: auto; margin-right: auto;
+    }
+
+    .content {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 24px 100px;
+    }
+
+    /* Contact card */
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background: linear-gradient(135deg, rgba(255,158,61,0.08), rgba(168,202,255,0.06));
+      border: 1px solid rgba(255,158,61,0.22);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 56px;
+    }
+    .contact-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      background: rgba(255,158,61,0.12);
+      border: 1px solid rgba(255,158,61,0.25);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .contact-card h3 { font-size: 17px; font-weight: 650; margin-bottom: 4px; }
+    .contact-card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+    .contact-card a.btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+    .contact-card a.btn:hover { opacity: 0.85; }
+
+    /* Section heading */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* FAQ */
+    .faq { margin-bottom: 56px; }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      cursor: pointer;
+      font-weight: 550;
+      font-size: 15px;
+      color: var(--text);
+      list-style: none;
+      user-select: none;
+      background: var(--surface);
+      transition: background .15s;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { background: #16161f; }
+    .faq-item[open] summary { background: #16161f; border-bottom: 1px solid var(--border); }
+    .faq-chevron {
+      width: 18px; height: 18px; flex-shrink: 0;
+      color: var(--muted);
+      transition: transform .2s;
+    }
+    .faq-item[open] .faq-chevron { transform: rotate(180deg); }
+    .faq-body {
+      padding: 18px 22px;
+      color: #bbbbc8;
+      font-size: 15px;
+      line-height: 1.7;
+      background: var(--bg);
+    }
+    .faq-body p { margin: 0 0 10px; }
+    .faq-body p:last-child { margin: 0; }
+    .faq-body kbd {
+      display: inline-block;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-size: 13px;
+      font-family: -apple-system, monospace;
+      color: var(--text);
+    }
+    .faq-body ul { margin: 8px 0 8px 20px; }
+    .faq-body ul li { margin-bottom: 4px; }
+
+    /* Quick tips */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+    .tip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .tip-icon { font-size: 22px; margin-bottom: 10px; }
+    .tip-card h4 { font-size: 14px; font-weight: 650; color: var(--text); margin-bottom: 6px; }
+    .tip-card p { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 0; }
+
+    /* Version info */
+    .version-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .version-box .ver { font-size: 14px; color: var(--muted); }
+    .version-box .ver strong { color: var(--text); }
+    .version-box .reqs { font-size: 13px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); }
+    .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 10px; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    @media (max-width: 540px) {
+      nav { padding: 0 20px; }
+      .nav-links { gap: 16px; }
+      .contact-card { flex-direction: column; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ng" x1="10%" y1="90%" x2="90%" y2="10%">
+          <stop offset="0%" stop-color="#ff9e3d"/>
+          <stop offset="50%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#a8caff"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect x="8" y="8" width="84" height="84" rx="22" fill="none" stroke="url(#ng)" stroke-width="7" filter="url(#glow)"/>
+      <circle cx="50" cy="50" r="5" fill="rgba(255,255,255,0.85)"/>
+    </svg>
+    RingLight
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="privacy-policy.html">Privacy</a>
+    <a href="terms-of-use.html">Terms</a>
+    <a href="support.html" class="active">Support</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Support</h1>
+  <p class="sub">Need help with RingLight? Find answers below or get in touch.</p>
+</div>
+
+<div class="content">
+
+  <!-- Contact -->
+  <div class="contact-card">
+    <div class="contact-icon">✉️</div>
+    <div>
+      <h3>Get in Touch</h3>
+      <p>Have a question, found a bug, or want to suggest a feature? We'd love to hear from you.</p>
+      <a class="btn" href="mailto:flonoel@me.com?subject=RingLight%20Support">Email Support</a>
+    </div>
+  </div>
+
+  <!-- Quick Tips -->
+  <div class="section-label">Getting Started</div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">☀️</div>
+      <h4>Toggle the Ring Light</h4>
+      <p>Click the menu bar icon or use the global shortcut <strong>⌘⇧L</strong> from anywhere on your Mac.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌡️</div>
+      <h4>Adjust Color Temperature</h4>
+      <p>Slide between 2700K (warm amber) and 6500K (cool daylight) to match your environment.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💡</div>
+      <h4>Set Brightness</h4>
+      <p>Per-display brightness lets you set different levels on each connected screen.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎥</div>
+      <h4>Auto Video Call Mode</h4>
+      <p>Enable "Auto-enable for video calls" and RingLight turns on automatically when Zoom, Teams, FaceTime, and more are open.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⏱️</div>
+      <h4>Auto-Off Timer</h4>
+      <p>Set a timer (e.g., 30 minutes) and RingLight turns itself off automatically — great for protecting your display.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🚀</div>
+      <h4>Launch at Login</h4>
+      <p>Enable "Launch at login" in Settings so RingLight is always ready when you start your Mac.</p>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section-label">Frequently Asked Questions</div>
+  <div class="faq">
+
+    <details class="faq-item">
+      <summary>
+        How do I toggle the ring light on and off?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="faq-body">
+        <p>You can toggle RingLight in three ways:</p>
+        <ul>
+          <li>Click the <strong>menu bar icon</strong> (top right of your screen) and use the toggle switch</li>
+          <li>Use the global keyboard shortcut <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>L</kbd> from anywhere</li>
+          <li>Enable "Auto-enable for video calls" to have it toggle automatically</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>
+        The ring light isn't appearing on my screen. What should I try?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="faq-body">
+        <p>If the overlay isn't showing, try the following:</p>
+        <ul>
+          <li>Make sure the toggle in the menu bar popover is turned <strong>on</strong></li>
+          <li>Check that your display is selected (enabled) in the display settings — click the menu bar icon and confirm your display is checked</li>
+          <li>Try increasing the <strong>brightness</strong> slider, as a very low value may make the ring invisible</li>
+          <li>Quit and relaunch RingLight</li>
+          <li>If using multiple displays, make sure the correct display is enabled in the display list</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>
+        Does RingLight work with multiple displays?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="faq-body">
+        <p>Yes! RingLight supports multiple displays. You can enable or disable the overlay independently on each connected screen, and set a different brightness level per display. All connected displays are listed in the menu bar popover.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>
+        Which video call apps trigger auto-enable?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="faq-body">
+        <p>When "Auto-enable for video calls" is turned on, RingLight watches for the following apps:</p>
+        <ul>
+          <li>Zoom, FaceTime, Skype, Microsoft Teams</li>
+          <li>Google Meet, Webex, Discord, Slack</li>
+          <li>Around, Whereby, Loom, Riverside, Descript</li>
+          <li>OBS, Ecamm Live, Streamlabs, Photo Booth</li>
+        </ul>
+        <p>RingLight turns on automatically when any of these are running and turns off again when they close (unless you've manually disabled it during that session).</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>
+        What is the auto-off timer and how does it work?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="faq-body">
+        <p>The auto-off timer automatically turns off the ring light after a set number of minutes. You can configure the duration in the menu bar popover. Setting it to <strong>0</strong> disables the timer entirely.</p>
+        <p>This is useful for preventing the bright overlay from staying on unintentionally and for protecting against display burn-in during long sessions.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>
+        Can I adjust color temperature? What do the values mean?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="faq-body">
+        <p>Yes — you can slide the color temperature between 2700K and 6500K:</p>
+        <ul>
+          <li><strong>2700K</strong> – Warm amber, soft and flattering (like candlelight)</li>
+          <li><strong>3500K</strong> – Neutral warm white, good general use</li>
+          <li><strong>5000K</strong> – Natural daylight, balanced and clean</li>
+          <li><strong>6500K</strong> – Cool blue-white, crisp and bright</li>
+        </ul>
+        <p>For most video calls, 4500–5500K tends to look most natural on camera.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>
+        Does RingLight use HDR / EDR?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="faq-body">
+        <p>Yes. On supported displays (such as Apple's ProDisplay XDR or MacBook Pro with Liquid Retina XDR), RingLight uses macOS Extended Dynamic Range (EDR) to render the overlay at higher-than-SDR brightness levels, making the ring light effect even more visible and natural-looking.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>
+        Does RingLight collect any data?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="faq-body">
+        <p>No. RingLight is entirely offline and does not collect, transmit, or share any personal or usage data. Your settings are stored locally on your Mac only. See our full <a href="privacy-policy.html">Privacy Policy</a> for details.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>
+        How do I make RingLight launch automatically at login?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="faq-body">
+        <p>Click the menu bar icon, then click the <strong>Settings</strong> button. In the Settings window, toggle on <strong>"Launch at login"</strong>. RingLight will now start automatically every time your Mac boots.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>
+        How do I completely uninstall RingLight?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="faq-body">
+        <p>Delete RingLight from your <strong>Applications</strong> folder as you would any Mac app. To also remove saved preferences, you can delete the file at:</p>
+        <p><code style="background:rgba(255,255,255,0.06);padding:4px 8px;border-radius:5px;font-size:13px;">~/Library/Preferences/com.flothess.RingLight.plist</code></p>
+      </div>
+    </details>
+
+  </div>
+
+  <!-- System requirements -->
+  <div class="section-label">System Requirements</div>
+  <div class="version-box">
+    <div>
+      <div class="ver"><strong>RingLight</strong> for Mac</div>
+      <div class="reqs" style="margin-top:6px;">macOS 13 Ventura or later &nbsp;·&nbsp; Apple Silicon or Intel Mac</div>
+    </div>
+    <div class="reqs" style="text-align:right;">
+      Available on the<br><strong style="color:var(--text);">Mac App Store</strong>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div>&copy; 2026 Flo Thess. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms-of-use.html">Terms of Use</a>
+    <a href="support.html">Support</a>
+  </div>
+</footer>
+
+</body>
+</html>

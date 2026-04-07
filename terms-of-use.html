@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use – RingLight</title>
+  <style>
+    :root {
+      --bg:        #09090d;
+      --surface:   #111118;
+      --border:    rgba(255,255,255,0.07);
+      --text:      #e8e8f0;
+      --muted:     #888899;
+      --accent:    #ff9e3d;
+      --accent2:   #a8caff;
+      --radius:    14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px;
+      height: 60px;
+      background: rgba(9,9,13,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text);
+      font-weight: 600; font-size: 15px;
+    }
+    .nav-logo svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 14px; transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+    .page-header {
+      text-align: center;
+      padding: 72px 24px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-header h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, var(--accent), #fff 50%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-header .meta { margin-top: 12px; color: var(--muted); font-size: 14px; }
+
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 24px 100px;
+    }
+
+    .intro-box {
+      background: linear-gradient(135deg, rgba(255,158,61,0.08), rgba(168,202,255,0.06));
+      border: 1px solid rgba(255,158,61,0.2);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 48px;
+    }
+    .intro-box p { color: #ccc; font-size: 15px; }
+    .intro-box strong { color: var(--text); }
+
+    section { margin-bottom: 48px; }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p { color: #bbbbc8; margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul { margin: 10px 0 14px 20px; color: #bbbbc8; }
+    ul li { margin-bottom: 6px; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .chip {
+      display: inline-block;
+      background: rgba(168,202,255,0.1);
+      border: 1px solid rgba(168,202,255,0.2);
+      color: var(--accent2);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); }
+    .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ng" x1="10%" y1="90%" x2="90%" y2="10%">
+          <stop offset="0%" stop-color="#ff9e3d"/>
+          <stop offset="50%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#a8caff"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect x="8" y="8" width="84" height="84" rx="22" fill="none" stroke="url(#ng)" stroke-width="7" filter="url(#glow)"/>
+      <circle cx="50" cy="50" r="5" fill="rgba(255,255,255,0.85)"/>
+    </svg>
+    RingLight
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="privacy-policy.html">Privacy</a>
+    <a href="terms-of-use.html" class="active">Terms</a>
+    <a href="support.html">Support</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="chip">Legal</div>
+  <h1>Terms of Use</h1>
+  <p class="meta">Last updated: April 6, 2026 &nbsp;·&nbsp; Effective immediately</p>
+</div>
+
+<div class="content">
+
+  <div class="intro-box">
+    <p><strong>Please read these terms carefully.</strong> By downloading or using RingLight, you agree to these Terms of Use. If you do not agree, please do not use the App.</p>
+  </div>
+
+  <section>
+    <h2>1. Acceptance of Terms</h2>
+    <p>These Terms of Use ("Terms") govern your use of RingLight (the "App"), developed by Flo Thess ("Developer," "we," "us," or "our"). By downloading, installing, or using the App, you agree to be bound by these Terms.</p>
+    <p>Your use of the App is also subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Standard End User License Agreement (EULA)</a>, which is incorporated into these Terms by reference.</p>
+  </section>
+
+  <section>
+    <h2>2. License</h2>
+    <p>We grant you a limited, non-exclusive, non-transferable, revocable license to use RingLight on any Apple-branded devices you own or control, subject to the Mac App Store Terms of Service and these Terms.</p>
+    <p>This license does not allow you to:</p>
+    <ul>
+      <li>Distribute, sell, or sublicense the App to any third party</li>
+      <li>Copy, modify, reverse-engineer, decompile, or disassemble the App</li>
+      <li>Remove or alter any proprietary notices or labels on the App</li>
+      <li>Use the App for any unlawful purpose</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Permitted Use</h2>
+    <p>RingLight is designed to simulate a ring light overlay on your Mac's display, primarily for use during video calls and recordings. You may use the App for personal and professional purposes consistent with this intended use.</p>
+  </section>
+
+  <section>
+    <h2>4. Intellectual Property</h2>
+    <p>The App, including its design, code, graphics, and all associated intellectual property, is owned by Flo Thess and is protected by applicable copyright and other intellectual property laws. Nothing in these Terms transfers any ownership rights to you.</p>
+  </section>
+
+  <section>
+    <h2>5. Disclaimer of Warranties</h2>
+    <p>The App is provided "as is" and "as available," without warranty of any kind. To the fullest extent permitted by applicable law, we disclaim all warranties, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement.</p>
+    <p>We do not warrant that:</p>
+    <ul>
+      <li>The App will meet your specific requirements</li>
+      <li>The App will be uninterrupted, error-free, or secure</li>
+      <li>Any errors in the App will be corrected</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Limitation of Liability</h2>
+    <p>To the fullest extent permitted by applicable law, in no event shall Flo Thess be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or goodwill, arising out of or in connection with your use of or inability to use the App.</p>
+    <p>In jurisdictions that do not allow the exclusion or limitation of liability, our liability is limited to the maximum extent permitted by law.</p>
+  </section>
+
+  <section>
+    <h2>7. Display and Hardware Considerations</h2>
+    <p>RingLight renders a bright overlay on your display. While designed to be safe for normal use, you are responsible for using the App in a manner appropriate for your hardware. We recommend using the auto-off timer feature to avoid extended static display usage. We are not liable for any display wear resulting from App usage.</p>
+  </section>
+
+  <section>
+    <h2>8. Updates and Changes</h2>
+    <p>We may update the App from time to time to fix bugs, add features, or improve performance. We may also update these Terms. Continued use of the App after any such changes constitutes your acceptance of the new Terms.</p>
+  </section>
+
+  <section>
+    <h2>9. Termination</h2>
+    <p>This license is effective until terminated. Your rights under this license will terminate automatically without notice if you fail to comply with any provision of these Terms. Upon termination, you must cease all use of the App and destroy all copies.</p>
+  </section>
+
+  <section>
+    <h2>10. Governing Law</h2>
+    <p>These Terms are governed by and construed in accordance with applicable law. Any disputes arising under these Terms shall be subject to the exclusive jurisdiction of the courts in the Developer's jurisdiction.</p>
+  </section>
+
+  <section>
+    <h2>11. Apple's Role</h2>
+    <p>These Terms are between you and Flo Thess only, not with Apple Inc. Apple is not responsible for the App or its content. In the event of any conflict between these Terms and the App Store Terms of Service, the App Store Terms of Service shall govern.</p>
+    <p>Apple has no obligation to provide maintenance or support for RingLight. If the App fails to conform to any applicable warranty, you may notify Apple and Apple will refund the purchase price (if any). To the maximum extent permitted by law, Apple will have no other warranty obligation with respect to the App.</p>
+  </section>
+
+  <section>
+    <h2>12. Contact</h2>
+    <p>If you have questions about these Terms, please visit our <a href="support.html">Support page</a>.</p>
+  </section>
+
+</div>
+
+<footer>
+  <div>&copy; 2026 Flo Thess. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms-of-use.html">Terms of Use</a>
+    <a href="support.html">Support</a>
+  </div>
+</footer>
+
+</body>
+</html>
